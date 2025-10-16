@@ -1,0 +1,362 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension
+    type="module" version="3.0" client="site" method="upgrade">
+    <name>Filter For K2</name>
+    <author>StyleWare</author>
+    <creationDate>2016-06-02</creationDate>
+    <copyright>Copyright (c) 2016 StyleWare. All rights reserved.</copyright>
+    <authorEmail>paypal@styleware.eu</authorEmail>
+    <authorUrl>www.styleware.eu</authorUrl>
+    <version>3.5.2</version>
+    <license>http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL</license>
+    <description>Filter for K2 is advanced AJAX based filtering module for K2 content.</description>	
+    <scriptfile>script.php</scriptfile>
+    <install> <!-- Runs on install -->
+        <sql>
+            <file driver="mysql" charset="utf8">install/sql/install.mysql.sql</file>
+        </sql>
+    </install>
+	<update> 
+	<schemas> 
+		<schemapath type="mysql">install/sql/updates</schemapath> 
+	</schemas> 
+	</update>
+	
+    <uninstall> <!-- Runs on uninstall -->
+        <sql>
+            <file driver="mysql" charset="utf8">install/sql/uninstall.mysql.sql</file>
+        </sql>
+    </uninstall>		
+    <plugins>        
+        <plugin plugin="filterfork2" group="system" /> 
+        <plugin plugin="filterfork2" group="extension" />
+        <plugin plugin="filterfork2" group="content" />    		
+        <plugin plugin="searcherindexer" group="k2" />        
+        <plugin plugin="searchertransaction" group="finder" />           
+    </plugins>
+    <files>
+        <filename module="mod_filterfork2">mod_filterfork2.php</filename>
+        <filename>helper.php</filename>
+        <filename>helperk23.php</filename>
+        <filename>index.html</filename>
+        <folder>tmpl</folder>
+        <folder>css</folder>
+        <folder>js</folder>
+        <folder>elements</folder>
+        <folder>install</folder>
+        <folder>images</folder>
+        <folder>html</folder>
+    </files>
+    <languages>
+        <language tag="en-GB">en-GB.mod_filterfork2.ini</language>
+        <language tag="en-GB">en-GB.mod_filterfork2.sys.ini</language>
+    </languages>
+    <config>
+        <fields name="params">
+            <fieldset name="searcher" addfieldpath="/modules/mod_filterfork2/elements/">
+                <field name="" type="header" default="K2_CHOOSE_FILTERS" label="" description=""/>
+                <field name="extraFieldsSettings" type="fieldsmanager" default="" label="K2_MANAGE_FILTER_FIELDS" description="K2_MANAGE_FILTER_FIELDS_DESC" />
+                <field type="hidden" name="fieldmanager" default="" />
+				
+				 <field name="chained" type="chained" default="" label="K2_MANAGE_FILTER_FIELDS_CHAINED" description="K2_MANAGE_FILTER_FIELDS_CHAINED_DESC" />
+                
+							
+                <field name="" type="header" default="K2_SELECT_FILTERS_LOGIC" label="" description=""/>	
+                <field name="selectType" type="radio" default="and" label="K2_FETCH_SEARCH_TYPE" description="K2_FETCH_SEARCH_TYPE_DESC">
+                    <option value="and">K2_AND</option>
+                    <option value="or">K2_OR</option>
+                </field>
+                <field name="selectTypeValues" type="radio" default="and" label="K2_FETCH_SEARCH_TYPE_VALUES" description="K2_FETCH_SEARCH_TYPE_VALUES_DESC">
+                    <option value="and">K2_AND</option>					
+                    <option value="or">K2_OR</option>										
+                </field>
+                <field name="" type="header" default="K2_FILTERS_DISPLAY_OPTIONS" label="" description=""/>	
+                <field name="resultsOnSeparatePage" type="radio" default="0" label="K2_RESULTS_TYPE" description="K2_RESULTS_TYPE_DESC">
+                    <option value="0">K2_NO</option>
+                    <option value="1">K2_YES</option>
+                    <option value="2">K2_YES_WITH_AJAX</option>
+                </field>
+                <field name="resetFilters" type="radio" default="0" label="K2_SHOW_RESET" description="">
+                    <option value="0">K2_NO</option>
+                    <option value="1">K2_YES</option>
+                </field>
+					
+                <field name="separate_page_template" type="list" default="generic" label="K2_RESULTS_TEMPLATE" description="K2_RESULTS_TEMPLATE_DESC">
+                    <option value="generic">K2_GENERIC</option>
+                    <option value="module">K2_MODULE</option>
+                </field>
+                <field name="num_columns" type="text" size="4" default="5" label="K2_NUMBER_OF_COLUMNS" description="K2_NUMBER_OF_COLUMNS_DESC"/>
+                <field name="itemsPerPage" type="text" size="4" default="5" label="K2_ITEMS_PER_PAGE" description="K2_ITEMS_PER_PAGE_DESC"/>
+                <field name="num_columns_select" type="text" size="4" default="5" label="K2_NUMBER_OF_COLUMNS_SELECTOR" description="K2_NUMBER_OF_COLUMNS_SELECTOR_DESC"/>
+                <field name="" type="header" default="K2_FILTERS_INDEXING" label="" description=""/>	
+                <field name="filterindexer" type="filterindexer" label="K2_REINDEX_FIELDS" description=""/>
+            </fieldset>
+			
+            <fieldset name="catitemlist" addfieldpath="/modules/mod_filterfork2/elements/">
+                <field name="" type="header" default="K2_LAYOUT_TEMPLATE" label="" description=""/>
+                <field name="theme" type="template" default="default" extension="com_k2" label="K2_SELECT_A_TEMPLATE"/>
+                <field name="" type="header" default="K2_LAYOUT_GRID" label="" description=""/>
+                <field name="num_leading_items" type="text" size="4" default="2" label="K2_LEADING_COUNT" description="K2_NUMBER_OF_ITEMS_TO_DISPLAY_AS_LEADING"/>
+                <field name="num_leading_columns" type="text" size="4" default="1" label="K2_COLUMNS_FOR_LEADING" description=""/>
+                <field name="leadingImgSize" type="imagesizes" k2none="true" default="Large" label="K2_IMAGE_SIZE_FOR_LEADING_ITEMS" description="K2_YOU_CAN_OVERRIDE_THE_GLOBAL_DIMENSIONS_FOR_EACH_SIZE_BY_ADJUSTING_THE_RELATED_SETTING_IN_THE_ITEM_IMAGE_OPTIONS_PANE_BELOW">
+                    <option value="XSmall">K2_XSMALL</option>
+                    <option value="Small">K2_SMALL</option>
+                    <option value="Medium">K2_MEDIUM</option>
+                    <option value="Large">K2_LARGE</option>
+                    <option value="XLarge">K2_XLARGE</option>
+                    <option value="none">K2_NO_IMAGE</option>
+                </field>
+                <field name="@spacer" type="spacer" default="" label="" description=""/>
+                <field name="num_primary_items" type="text" size="4" default="4" label="K2_PRIMARY_COUNT" description="K2_NUMBER_OF_ITEMS_TO_DISPLAY_AS_PRIMARY"/>
+                <field name="num_primary_columns" type="text" size="4" default="2" label="K2_COLUMNS_FOR_PRIMARY" description=""/>
+                <field name="primaryImgSize" type="imagesizes" k2none="true" default="Medium" label="K2_IMAGE_SIZE_FOR_PRIMARY_ITEMS" description="K2_YOU_CAN_OVERRIDE_THE_GLOBAL_DIMENSIONS_FOR_EACH_SIZE_BY_ADJUSTING_THE_RELATED_SETTING_IN_THE_ITEM_IMAGE_OPTIONS_PANE_BELOW">
+                    <option value="XSmall">K2_XSMALL</option>
+                    <option value="Small">K2_SMALL</option>
+                    <option value="Medium">K2_MEDIUM</option>
+                    <option value="Large">K2_LARGE</option>
+                    <option value="XLarge">K2_XLARGE</option>
+                    <option value="none">K2_NO_IMAGE</option>
+                </field>
+                <field name="@spacer" type="spacer" default="" label="" description=""/>
+                <field name="num_secondary_items" type="text" size="4" default="4" label="K2_SECONDARY_COUNT" description="K2_NUMBER_OF_ITEMS_TO_DISPLAY_AS_SECONDARY"/>
+                <field name="num_secondary_columns" type="text" size="4" default="1" label="K2_COLUMNS_FOR_SECONDARY" description=""/>
+                <field name="secondaryImgSize" type="imagesizes" k2none="true" default="Small" label="K2_IMAGE_SIZE_FOR_SECONDARY_ITEMS" description="K2_YOU_CAN_OVERRIDE_THE_GLOBAL_DIMENSIONS_FOR_EACH_SIZE_BY_ADJUSTING_THE_RELATED_SETTING_IN_THE_ITEM_IMAGE_OPTIONS_PANE_BELOW">
+                    <option value="XSmall">K2_XSMALL</option>
+                    <option value="Small">K2_SMALL</option>
+                    <option value="Medium">K2_MEDIUM</option>
+                    <option value="Large">K2_LARGE</option>
+                    <option value="XLarge">K2_XLARGE</option>
+                    <option value="none">K2_NO_IMAGE</option>
+                </field>
+                <field name="@spacer" type="spacer" default="" label="" description=""/>
+                <field name="num_links" type="text" size="4" default="4" label="K2_LINKS_COUNT" description="K2_NUMBER_OF_ITEMS_TO_DISPLAY_AS_LINKS"/>
+                <field name="num_links_columns" type="text" size="4" default="1" label="K2_COLUMNS_FOR_LINKS" description=""/>
+                <field name="linksImgSize" type="imagesizes" k2none="true" default="XSmall" label="K2_IMAGE_SIZE_FOR_LINK_ITEMS" description="K2_YOU_CAN_OVERRIDE_THE_GLOBAL_DIMENSIONS_FOR_EACH_SIZE_BY_ADJUSTING_THE_RELATED_SETTING_IN_THE_ITEM_IMAGE_OPTIONS_PANE_BELOW">
+                    <option value="XSmall">K2_XSMALL</option>
+                    <option value="Small">K2_SMALL</option>
+                    <option value="Medium">K2_MEDIUM</option>
+                    <option value="Large">K2_LARGE</option>
+                    <option value="XLarge">K2_XLARGE</option>
+                    <option value="none">K2_NO_IMAGE</option>
+                </field>
+                <field name="" type="header" default="K2_OTHER_LAYOUT_OPTIONS" label="" description=""/>
+	
+                <field name="catPagination" type="list" default="2" label="K2_PAGINATION" description="">
+                    <option value="0">K2_HIDE</option>
+                    <option value="1">K2_SHOW</option>
+                    <option value="2">K2_AUTO</option>
+                </field>
+                <field name="catPaginationResults" type="radio" default="1" label="K2_PAGINATION_RESULTS" description="">
+                    <option value="0">K2_HIDE</option>
+                    <option value="1">K2_SHOW</option>
+                </field>
+			
+            </fieldset>
+			
+            <fieldset name="itemview" addfieldpath="/modules/mod_filterfork2/elements/">
+                <field name="moduleclass_sfx" type="text" default="" label="K2_MODULE_CLASS_SUFFIX" description="K2_MODULE_CLASS_SUFFIX_DESCRIPTION"/>
+                <field name="getTemplate" type="moduletemplate" modulename="mod_filterfork2" extension="mod_filterfork2" default="Default" label="K2_SELECT_SUBTEMPLATE" description="K2_THIS_MODULE_UTILIZES_ONTHEFLY_MVC_TEMPLATE_OVERRIDES_WHAT_THIS_MEANS_IS_THAT_YOU_CAN_CREATE_A_NEW_SUBTEMPLATE_FOLDER_FOR_THIS_MODULE_WITHIN_YOUR_JOOMLA_TEMPLATES_HTMLMOD_K2_CONTENT_FOLDER_THE_MODULE_WILL_THEN_PICKUP_THE_NEW_SUBTEMPLATE_AUTOMAGICALLY_WITHOUT_YOU_EDITING_ANY_XML_FILE_OR_DOING_ANY_OTHER_NONDESIGNER_WORK"/>
+                <field name="source" type="list" default="filter" label="K2_SOURCE" description="">
+                    <option value="filter">K2_RETRIEVE_ITEMS_FROM_CATEGORIES</option>
+                    <option value="specific">K2_SELECT_SPECIFIC_ITEMS</option>
+                </field>
+                <field name="" type="header" default="K2_RETRIEVE_ITEMS_FROM_CATEGORIES" label="" description=""/>
+                <field name="catfilter" type="radio" default="0" label="K2_CATEGORY_FILTER" description="">
+                    <option value="0">K2_ALL</option>
+                    <option value="1">K2_SELECT</option>
+                </field>
+                <field name="category_id" type="categoriesmultiple" k2multiple="1" default="" label="K2_SELECT_ONE_OR_MORE_CATEGORIES" description="K2_SELECT_ONE_ORE_MORE_CATEGORIES_FOR_WHICH_YOU_WANT_TO_FILTER_AN_ITEMS_LIST_SELECT_NONE_TO_FETCH_ITEMS_FROM_ALL_CATEGORIES"/>
+                <field name="getChildren" type="radio" default="0" label="K2_FETCH_ITEMS_FROM_CHILDREN_CATEGORIES" description="">
+                    <option value="0">K2_NO</option>
+                    <option value="1">K2_YES</option>
+                </field>								
+                <field name="itemsOrdering" type="list" default="" label="K2_ITEM_ORDERING" description="">
+                    <option value="">K2_DEFAULT</option>
+                    <option value="date">K2_OLDEST_FIRST</option>
+                    <option value="rdate">K2_MOST_RECENT_FIRST</option>
+                    <option value="publishUp">K2_RECENTLY_PUBLISHED</option>
+                    <option value="alpha">K2_TITLE_ALPHABETICAL</option>
+                    <option value="ralpha">K2_TITLE_REVERSEALPHABETICAL</option>
+                    <option value="order">K2_ORDERING</option>
+                    <option value="rorder">K2_ORDERING_REVERSE</option>
+                    <option value="hits">K2_MOST_POPULAR</option>
+                    <option value="best">K2_HIGHEST_RATED</option>
+                    <option value="comments">K2_MOST_COMMENTED</option>
+                    <option value="modified">K2_LATEST_MODIFIED</option>
+                    <option value="rand">K2_RANDOM_ORDERING</option>
+                    <option value="featured_first">K2_FEATURED_FIRST</option>
+                </field>
+                <field name="ShowCounter" type="list" default="1" label="K2_SHOW_COUNTER" description="K2_SHOW_COUNTER_DESC">
+                    <option value="0">K2_HIDE</option>
+                    <option value="1">K2_SHOW</option>
+					
+                </field>
+                <field name="FeaturedItems" type="list" default="1" label="K2_FEATURED_ITEMS" description="">
+                    <option value="0">K2_HIDE</option>
+                    <option value="1">K2_SHOW</option>
+                    <option value="2">K2_SHOW_ONLY_FEATURED_ITEMS</option>
+                </field>
+                <field name="popularityRange" type="list" default="" label="K2_TIME_RANGE_IF_ORDERING_IS_SET_TO_MOST_POPULAR_OR_MOST_COMMENTED" description="">
+                    <option value="">K2_ALL_TIME</option>
+                    <option value="1">K2_1_DAY</option>
+                    <option value="3">K2_3_DAYS</option>
+                    <option value="7">K2_1_WEEK</option>
+                    <option value="15">K2_2_WEEKS</option>
+                    <option value="30">K2_1_MONTH</option>
+                    <option value="90">K2_3_MONTHS</option>
+                    <option value="180">K2_6_MONTHS</option>
+                </field>
+                <field name="videosOnly" type="radio" default="0" label="K2_FETCH_ONLY_ITEMS_WITH_VIDEOS" description="">
+                    <option value="0">K2_NO</option>
+                    <option value="1">K2_YES</option>
+                </field>
+                <field name="" type="header" default="K2_SELECT_SPECIFIC_ITEMS" label="" description=""/>
+                <field name="item" type="item" default="" label="K2_ADD_ITEMS" description="K2_USE_THIS_TO_ADD_ITEMS_TO_THE_LIST_BELOW"/>
+                <field name="items" type="items" k2multiple="1" default="" label="K2_DRAG_AND_DROP_TO_REORDER_ITEMS" description="K2_DRAG_AND_DROP_TO_REORDER_ITEMS_CLICK_THE_REMOVE_ICON_TO_REMOVE_AN_ITEM_FROM_THE_LIST"/>
+                <field name="" type="header" default="K2_ITEM_VIEW_OPTIONS_COMMON_FOR_EITHER_SOURCE" label="" description=""/>
+                <field name="itemTitle" type="radio" default="1" label="K2_TITLE" description="">
+                    <option value="0">K2_HIDE</option>
+                    <option value="1">K2_SHOW</option>
+                </field>
+                <field name="itemTitleLinked" type="radio" default="1" label="K2_LINK_TITLE" description="">
+                    <option value="0">K2_NO</option>
+                    <option value="1">K2_YES</option>
+                </field>
+				
+                <field name="itemRating" type="radio" default="0" label="K2_RATING_VOTING" description="">
+                    <option value="0">K2_NO</option>
+                    <option value="1">K2_YES</option>
+                </field>
+				
+				
+                <field name="itemAuthor" type="radio" default="1" label="K2_USER_AUTHOR" description="">
+                    <option value="0">K2_HIDE</option>
+                    <option value="1">K2_SHOW</option>
+                </field>
+                <field name="itemAuthorAvatar" type="radio" default="1" label="K2_USER_AVATAR" description="">
+                    <option value="0">K2_HIDE</option>
+                    <option value="1">K2_SHOW</option>
+                </field>
+                <field name="itemAuthorAvatarWidthSelect" type="list" default="custom" label="K2_USER_AVATAR_WIDTH" description="">
+                    <option value="inherit">K2_INHERIT_FROM_COMPONENT_PARAMETERS</option>
+                    <option value="custom">K2_USE_CUSTOM_WIDTH</option>
+                </field>
+                <field name="itemAuthorAvatarWidth" type="text" default="50" size="4" label="K2_CUSTOM_WIDTH_FOR_USER_AVATAR_IN_PX" description=""/>
+                <field name="userDescription" type="radio" default="1" label="K2_USER_DESCRIPTION" description="">
+                    <option value="0">K2_HIDE</option>
+                    <option value="1">K2_SHOW</option>
+                </field>
+                <field name="itemIntroText" type="radio" default="1" label="K2_INTROTEXT" description="">
+                    <option value="0">K2_HIDE</option>
+                    <option value="1">K2_SHOW</option>
+                </field>
+                <field name="itemIntroTextWordLimit" type="text" size="4" default="" label="K2_INTROTEXT_WORD_LIMIT" description="K2_LEAVE_BLANK_TO_DIASBLE_IF_YOU_ENABLE_THIS_OPTION_ALL_HTML_TAGS_FROM_THE_TEXT_WILL_BE_CLEANED_UP_TO_MAKE_SURE_THE_HTML_STRUCTURE_OF_THE_SITE_DOES_NOT_BRAKE"/>
+                <field name="itemImage" type="radio" default="1" label="K2_IMAGE" description="">
+                    <option value="0">K2_HIDE</option>
+                    <option value="1">K2_SHOW</option>
+                </field>
+                <field name="itemImgSize" type="imagesizes" k2none="true" default="Small" label="K2_IMAGE_SIZE" description="">
+                    <option value="XSmall">K2_XSMALL</option>
+                    <option value="Small">K2_SMALL</option>
+                    <option value="Medium">K2_MEDIUM</option>
+                    <option value="Large">K2_LARGE</option>
+                    <option value="XLarge">K2_XLARGE</option>
+                </field>
+				
+				
+                <field name="itemVideo" type="radio" default="1" label="K2_VIDEO" description="">
+                    <option value="0">K2_HIDE</option>
+                    <option value="1">K2_SHOW</option>
+                </field>
+                <field name="itemVideoCaption" type="radio" default="1" label="K2_MEDIA_CAPTION" description="">
+                    <option value="0">K2_HIDE</option>
+                    <option value="1">K2_SHOW</option>
+                </field>
+                <field name="itemVideoCredits" type="radio" default="1" label="K2_MEDIA_CREDITS" description="">
+                    <option value="0">K2_HIDE</option>
+                    <option value="1">K2_SHOW</option>
+                </field>
+                <field name="itemAttachments" type="radio" default="1" label="K2_ATTACHMENTS" description="">
+                    <option value="0">K2_HIDE</option>
+                    <option value="1">K2_SHOW</option>
+                </field>
+                <field name="itemTags" type="radio" default="1" label="K2_TAGS" description="">
+                    <option value="0">K2_HIDE</option>
+                    <option value="1">K2_SHOW</option>
+                </field>
+                <field name="itemCategory" type="radio" default="1" label="K2_CATEGORY" description="">
+                    <option value="0">K2_HIDE</option>
+                    <option value="1">K2_SHOW</option>
+                </field>
+                <field name="itemDateCreated" type="radio" default="1" label="K2_CREATED_DATE_AND_TIME" description="">
+                    <option value="0">K2_HIDE</option>
+                    <option value="1">K2_SHOW</option>
+                </field>
+                <field name="itemHits" type="radio" default="1" label="K2_HITS" description="">
+                    <option value="0">K2_HIDE</option>
+                    <option value="1">K2_SHOW</option>
+                </field>
+                <field name="itemReadMore" type="radio" default="1" label="K2_READ_MORE_LINK" description="K2_THIS_OPTION_IS_NOT_APPLICABLE_FOR_AN_ITEM_IN_WHICH_THE_FULLTEXT_BLOCK_IS_EMPTY">
+                    <option value="0">K2_HIDE</option>
+                    <option value="1">K2_SHOW</option>
+                </field>
+                <field name="itemExtraFields" type="radio" default="0" label="K2_EXTRA_FIELDS" description="">
+                    <option value="0">K2_HIDE</option>
+                    <option value="1">K2_SHOW</option>
+                </field>
+                <field name="itemCommentsCounter" type="radio" default="1" label="K2_COMMENTS_COUNTER_AND_ANCHOR_LINK" description="">
+                    <option value="0">K2_HIDE</option>
+                    <option value="1">K2_SHOW</option>
+                </field>
+                <field name="" type="header" default="K2_OTHER_OPTIONS" label="" description=""/>
+                <field name="itemPreText" type="textarea" default="" label="K2_DESCRIPTION_TEXT_AT_THE_TOP_OPTIONAL" description="" cols="40" filter="raw" rows="4"/>
+                <field name="itemCustomLink" type="radio" default="0" label="K2_CUSTOM_LINK_AT_THE_BOTTOM" description="">
+                    <option value="0">K2_HIDE</option>
+                    <option value="1">K2_SHOW</option>
+                </field>
+                <field name="itemCustomLinkTitle" type="text" default="" label="K2_CUSTOM_LINK_TITLE" description="K2_CUSTOM_LINK_TITLE_DESC"/>
+                <field name="itemCustomLinkURL" type="text" default="http://" label="K2_CUSTOM_LINK_URL" description=""/>
+                <field name="itemCustomLinkMenuItem" type="menuitem" default="" label="K2_OR_SELECT_A_MENU_ITEM" description=""/>
+            </fieldset>
+            <fieldset name="advanced">
+                <field name="K2Plugins" type="radio" default="1" label="K2_ENABLE_K2_PLUGINS" description="">
+                    <option value="0">K2_NO</option>
+                    <option value="1">K2_YES</option>
+                </field>
+                <field name="JPlugins" type="radio" default="1" label="K2_ENABLE_JOOMLA_CONTENT_PLUGINS" description="">
+                    <option value="0">K2_NO</option>
+                    <option value="1">K2_YES</option>
+                </field>
+                <field name="UICORE" type="radio" default="1" label="K2_ENABLE_UI_CORE" description="">
+                    <option value="0">K2_NO</option>
+                    <option value="1">K2_YES</option>
+                </field>
+                <field name="UIWIDGET" type="radio" default="1" label="K2_ENABLE_UI_WIDGET" description="">
+                    <option value="0">K2_NO</option>
+                    <option value="1">K2_YES</option>
+                </field>
+                <field name="UIMOUSE" type="radio" default="1" label="K2_ENABLE_UI_MOUSE" description="">
+                    <option value="0">K2_NO</option>
+                    <option value="1">K2_YES</option>
+                </field>
+                <field name="UISLIDERS" type="radio" default="1" label="K2_ENABLE_UI_SLIDERS" description="">
+                    <option value="0">K2_NO</option>
+                    <option value="1">K2_YES</option>
+                </field>
+                <field name="UICSS" type="radio" default="1" label="K2_ENABLE_UI_CSS" description="">
+                    <option value="0">K2_NO</option>
+                    <option value="1">K2_YES</option>
+                </field>
+                <field name="cache" type="list" default="1" label="K2_CACHING" description="K2_SELECT_WHETHER_TO_CACHE_THE_CONTENT_OF_THIS_MODULE">
+                    <option value="1">K2_USE_GLOBAL</option>
+                    <option value="0">K2_NO_CACHING</option>
+                </field>
+                <field name="namespace" type="list" default="global" label="K2_NAMESPACE_FOR_PARAMS" description="K2_NAMESPACE_FOR_PARAMS_DESC">
+                    <option value="global">K2_GLOBAL_SPACE</option>
+                    <option value="module">K2_MODULE_SPACE</option>
+                </field>
+                <field name="cache_time" type="text" default="900" label="K2_CACHE_TIME" description="K2_THE_TIME_IN_SECONDS_BEFORE_THE_MODULE_IS_RECACHED"/>
+            </fieldset>
+        </fields>
+    </config>
+</extension>

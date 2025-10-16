@@ -1,0 +1,1 @@
+ALTER TABLE `#__k2_searcher` ENGINE=InnoDB;ALTER TABLE `#__k2_searcher` ADD INDEX (`fid`, `hash`);ALTER TABLE `#__k2_searcher` ADD PRIMARY KEY (`itemid`, `fid`, `hash`);

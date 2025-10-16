@@ -1,0 +1,65 @@
+/**
+
+* @version		$Id: style.css 1.0.0 2012-10-25 Styleware  $
+
+* @package		Filter for K2
+
+* @author		Styleware http://www.styleware.eu
+
+* @copyright	Copyright (c) Styleware. All rights reserved..
+
+* @license		GNU/GPL license: http://www.gnu.org/copyleft/gpl.html
+
+*/
+
+.k2Filter div.k2FilterSelect {
+    float:left;
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+}
+
+.k2Filter div.k2FilterSelect .k2FilterSelectInner {
+    margin: 0 10px 10px 0;
+}
+
+.k2Filter div.selectContainerLast .k2FilterSelectInner {
+    margin-right: 0;
+}
+
+.k2Filter div.k2FilterSelect .k2FilterSelectInner select, .processTextSearch{
+    width: 100%;
+}
+
+.k2Filter ul li.itemContainer {
+    float: left;
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+
+}
+
+div.filterForK2Submit{
+    float:right;
+}
+
+.processTextSearch {
+    background-color: #FFFFFF;
+    background-image: linear-gradient(#EEEEEE 1%, #FFFFFF 15%);
+    border: 1px solid #AAAAAA;
+    cursor: text;
+    height: 27px !important;
+    margin: 0 !important;
+    overflow: hidden;
+    padding: 0 !important;
+    position: relative;
+}
+
+.field_checkbox .k2FilterSelectInner .row input,  .field_checkbox .k2FilterSelectInner .row label {
+    display: block;
+    float: left;
+}
+
+.field_checkbox .k2FilterSelectInner .row label {
+    margin: 0 10px;
+}
